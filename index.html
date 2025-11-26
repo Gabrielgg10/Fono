@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fono Feliciano - Sistema de Gestão de Pacientes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">👂</div>
+                    <div class="logo-text">
+                        <h1>Fono Feliciano</h1>
+                        <p>Sistema de Gestão de Pacientes</p>
+                    </div>
+                </div>
+                <div class="user-section">
+                    <span class="user-name">Bem-vindo, <strong id="userName">Usuário</strong></span>
+                    <button class="btn-logout" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Title Section -->
+            <div class="title-section">
+                <div>
+                    <h2>Pacientes</h2>
+                    <p>Gerencie os dados dos seus pacientes</p>
+                </div>
+                <button class="btn-primary" onclick="openModal()">+ Novo Paciente</button>
+            </div>
+
+            <!-- Patients Grid -->
+            <div class="patients-grid" id="patientsGrid">
+                <!-- Pacientes serão carregados aqui -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <p>Nenhum paciente cadastrado ainda.</p>
+                <p>Clique no botão "Novo Paciente" para começar.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Novo Paciente -->
+    <div class="modal" id="patientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastrar Novo Paciente</h3>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="patientForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome do Paciente</label>
+                        <input type="text" id="name" placeholder="Ex: João Silva" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Idade</label>
+                        <input type="number" id="age" placeholder="Ex: 5" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthDate">Data de Nascimento</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hd">HD</label>
+                        <input type="text" id="hd" placeholder="Ex: HD-001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fatherName">Nome do Pai</label>
+                        <input type="text" id="fatherName" placeholder="Ex: Carlos Silva" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motherName">Nome da Mãe</label>
+                        <input type="text" id="motherName" placeholder="Ex: Maria Silva" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weekDay">Dia da Semana</label>
+                        <select id="weekDay" required>
+                            <option value="">Selecione um dia</option>
+                            <option value="Segunda">Segunda-feira</option>
+                            <option value="Terça">Terça-feira</option>
+                            <option value="Quarta">Quarta-feira</option>
+                            <option value="Quinta">Quinta-feira</option>
+                            <option value="Sexta">Sexta-feira</option>
+                            <option value="Sábado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descrição do Processo</label>
+                        <textarea id="description" placeholder="Descreva o processo de tratamento ou observações..." rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Cadastrar Paciente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Editar Paciente -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Paciente</h3>
+                <button class="btn-close" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" onsubmit="handleEditSubmit(event)">
+                    <div class="form-group">
+                        <label for="editName">Nome do Paciente</label>
+                        <input type="text" id="editName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAge">Idade</label>
+                        <input type="number" id="editAge" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBirthDate">Data de Nascimento</label>
+                        <input type="date" id="editBirthDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editHd">HD</label>
+                        <input type="text" id="editHd" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editFatherName">Nome do Pai</label>
+                        <input type="text" id="editFatherName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editMotherName">Nome da Mãe</label>
+                        <input type="text" id="editMotherName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editWeekDay">Dia da Semana</label>
+                        <select id="editWeekDay" required>
+                            <option value="">Selecione um dia</option>
+                            <option value="Segunda">Segunda-feira</option>
+                            <option value="Terça">Terça-feira</option>
+                            <option value="Quarta">Quarta-feira</option>
+                            <option value="Quinta">Quinta-feira</option>
+                            <option value="Sexta">Sexta-feira</option>
+                            <option value="Sábado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescription">Descrição do Processo</label>
+                        <textarea id="editDescription" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Salvar Alterações</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
